@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fikih Kepemimpinan Islam - E-Book</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Arial', sans-serif; }
+        body { display: flex; flex-direction: column; height: 100vh; background-color: #1a1510; color: #f4efe9; overflow: hidden; }
+        
+        /* Navbar & Dropdown Styling */
+        header { background-color: #2a2015; border-bottom: 2px solid #d4af37; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 100; }
+        .logo { font-size: 1.2rem; font-weight: bold; color: #d4af37; text-transform: uppercase; letter-spacing: 1px; }
+        
+        /* Hamburger Button (Sembunyi di Desktop) */
+        .menu-toggle { display: none; background: transparent; border: 1px solid #d4af37; color: #d4af37; font-size: 20px; padding: 5px 12px; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+        .menu-toggle:hover { background-color: #d4af37; color: #1a1510; }
+
+        nav { display: flex; gap: 15px; align-items: center; }
+        
+        .dropdown { position: relative; display: inline-block; }
+        .dropbtn { background-color: #3d2f20; color: #f4efe9; padding: 10px 15px; font-size: 14px; border: 1px solid #d4af37; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; transition: 0.3s; width: 100%; }
+        .dropbtn:hover { background-color: #d4af37; color: #1a1510; }
+        
+        .dropdown-content { display: none; position: absolute; right: 0; background-color: #2a2015; min-width: 280px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5); border: 1px solid #d4af37; border-radius: 4px; max-height: 500px; overflow-y: auto; z-index: 1; }
+        .dropdown-content .nav-header { background-color: #3d2f20; color: #d4af37; padding: 8px 12px; font-size: 12px; font-weight: bold; text-transform: uppercase; border-bottom: 1px solid #4a3b29; border-top: 1px solid #4a3b29; }
+        .dropdown-content .nav-header:first-child { border-top: none; }
+        .dropdown-content a { color: #f4efe9; padding: 12px 16px; text-decoration: none; display: block; font-size: 13.5px; border-bottom: 1px solid #3d2f20; transition: 0.2s; }
+        .dropdown-content a:hover { background-color: #d4af37; color: #1a1510; padding-left: 20px; }
+        .dropdown-content .sub-item { padding-left: 28px; font-size: 13px; color: #e5dac9; }
+        
+        /* Hover Desktop */
+        @media (min-width: 769px) {
+            .dropdown:hover .dropdown-content { display: block; }
+        }
+
+        .home-btn { background-color: transparent; border: 1px solid #d4af37; color: #d4af37; padding: 10px 15px; border-radius: 4px; text-decoration: none; font-size: 14px; transition: 0.3s; display: inline-block; text-align: center; }
+        .home-btn:hover { background-color: #d4af37; color: #1a1510; }
+
+        /* Iframe Container */
+        .iframe-container { flex: 1; width: 100%; height: 100%; background: #fff; position: relative; -webkit-overflow-scrolling: touch; }
+        iframe { width: 100%; height: 100%; border: none; display: block; }
+
+        /* 📱 RESPONSIVE MOBILE TWEAKS */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .logo { font-size: 1rem; }
+            
+            nav {
+                display: none; /* Disembunyikan secara default di HP */
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #1a1510;
+                padding: 15px;
+                border-bottom: 2px solid #d4af37;
+                gap: 10px;
+                box-shadow: 0px 8px 16px rgba(0,0,0,0.8);
+            }
+            nav.active { display: flex; } /* Tampil saat tombol diklik */
+
+            .home-btn { width: 100%; }
+            .dropdown { width: 100%; }
+            
+            /* Ubah posisi dropdown agar turun ke bawah, bukan melayang */
+            .dropdown-content {
+                position: static;
+                width: 100%;
+                box-shadow: none;
+                border-radius: 0;
+                border: none;
+                border-left: 2px solid #d4af37;
+                margin-top: 5px;
+            }
+
+            /* Class untuk mengontrol dropdown di HP lewat JS */
+            .dropdown.open .dropdown-content { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Fikih Kepemimpinan</div>
+        <button class="menu-toggle" id="menuToggle">☰ Menu</button>
+        <nav id="navMenu">
+            <a href="cover.html" target="content-frame" class="home-btn" onclick="closeMenu()">🏠 Beranda</a>
+            
+            <div class="dropdown">
+                <button class="dropbtn" onclick="toggleDropdown(this)">E-Book Fikih ▾</button>
+                <div class="dropdown-content">
+                    <a href="kata_pengantar.html" target="content-frame" onclick="closeMenu()">📄 Kata Pengantar</a>
+                    
+                    <div class="nav-header">Bab I: Musyawarah & Kepemimpinan</div>
+                    <a href="bab1_a.html" target="content-frame" class="sub-item" onclick="closeMenu()">a. Musyawarah Nabi dalam Publik</a>
+                    <a href="bab1_b.html" target="content-frame" class="sub-item" onclick="closeMenu()">b. Batas Ketaatan Pemimpin</a>
+                    <a href="bab1_c.html" target="content-frame" class="sub-item" onclick="closeMenu()">c. Tanggung Jawab & Akuntabilitas</a>
+                    <a href="bab1_d.html" target="content-frame" class="sub-item" onclick="closeMenu()">d. Kriteria Pemimpin Ideal</a>
+                    <a href="bab1_e.html" target="content-frame" class="sub-item" onclick="closeMenu()">e. Kepemimpinan yang Lembut</a>
+                    
+                    <div class="nav-header">Bab II: Etika & Kontrol Kekuasaan</div>
+                    <a href="bab2_a.html" target="content-frame" class="sub-item" onclick="closeMenu()">a. Nasihat sebagai Pilar Etika</a>
+                    <a href="bab2_b.html" target="content-frame" class="sub-item" onclick="closeMenu()">b. Mengkritik Penguasa Zalim</a>
+                    <a href="bab2_c.html" target="content-frame" class="sub-item" onclick="closeMenu()">c. Larangan Pengkhianatan Amanah</a>
+                    <a href="bab2_d.html" target="content-frame" class="sub-item" onclick="closeMenu()">d. Kewajiban Melayani Rakyat</a>
+                    <a href="bab2_e.html" target="content-frame" class="sub-item" onclick="closeMenu()">e. Larangan Ambisi Jabatan</a>
+                    
+                    <div class="nav-header">Bab III: Persatuan & Stabilitas</div>
+                    <a href="bab3_a.html" target="content-frame" class="sub-item" onclick="closeMenu()">a. Prinsip Kebersamaan (Al-Jamā'ah)</a>
+                    <a href="bab3_b.html" target="content-frame" class="sub-item" onclick="closeMenu()">b. Kesabaran Politik & Persatuan</a>
+                    <a href="bab3_c.html" target="content-frame" class="sub-item" onclick="closeMenu()">c. Jabatan bagi yang Tidak Kompeten</a>
+                    <a href="bab3_d.html" target="content-frame" class="sub-item" onclick="closeMenu()">d. Otoritas Kolektif & Konsensus</a>
+                    <a href="bab3_e.html" target="content-frame" class="sub-item" onclick="closeMenu()">e. Sikap terhadap Pemimpin Zalim</a>
+                    
+                    <div class="nav-header">Informasi Akhir</div>
+                   <a href="daftar_pustaka.html" target="content-frame" onclick="closeMenu()">📚 Daftar Pustaka</a>
+<a href="tentang_penulis.html" target="content-frame" onclick="closeMenu()">✍️ Tentang Penulis</a>
+<a href="tentang_editor.html" target="content-frame" onclick="closeMenu()">🧑‍💻 Tentang Editor</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <button class="dropbtn" onclick="toggleDropdown(this)">Review Website ▾</button>
+                <div class="dropdown-content">
+                    <div class="nav-header">Daftar Review PDF</div>
+                    <a href="https://drive.google.com/file/d/1u5kKunMyCr8xTIsrndjfgy6_z7r4DYXM/preview" target="content-frame" onclick="closeMenu()">📕 Review website 1</a>
+                    <a href="https://drive.google.com/file/d/18I-zDd06fG_YnUmGl8a0kTmA7SGTHXh3/preview" target="content-frame" onclick="closeMenu()">📕 Review website 2</a>
+                    <a href="https://drive.google.com/file/d/1HYIA5MW1Yyu4LeKeI-ZGJCpvS9jjq-H_/preview" target="content-frame" onclick="closeMenu()">📕 Review website 3</a>
+                    <a href="https://drive.google.com/file/d/1SH8AeZXDgAGUe83hjIzHpp0N9ojsnBXy/preview" target="content-frame" onclick="closeMenu()">📕 Review ebook</a>
+                    <a href="https://drive.google.com/file/d/10TRVQODf3WFRn-k2J3986rwebhJTxTv7/preview" target="content-frame" onclick="closeMenu()">📕 Review aplikasiandroid</a>
+                    <a href="https://drive.google.com/file/d/1vNVfKCcnG-aBO5Jf-caR0t7VuxcZbejE/preview" target="content-frame" onclick="closeMenu()">📕 Review aplikasidekstop</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="iframe-container">
+        <iframe src="cover.html" name="content-frame"></iframe>
+    </div>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        // Buka/Tutup menu utama di HP
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Buka/Tutup dropdown di HP saat diklik
+        function toggleDropdown(button) {
+            if (window.innerWidth <= 768) {
+                const parent = button.parentElement;
+                parent.classList.toggle('open');
+            }
+        }
+
+        // Tutup semua menu setelah link diklik agar iframe terlihat (khusus HP)
+        function closeMenu() {
+            if (window.innerWidth <= 768) {
+                navMenu.classList.remove('active');
+                document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('open'));
+            }
+        }
+    </script>
+</body>
+</html>
